@@ -95,11 +95,18 @@
       "comercial"
     ];
 
+    // El catálogo puede solicitar un tema mediante ?tema=ejecutivo,
+    // ?tema=corporativo, ?tema=creativo o ?tema=comercial.
+    // En las tarjetas normales se conserva el tema definido en datos.json.
+    const requestedTheme = new URLSearchParams(location.search).get("tema");
+
+    const activeTheme = themes.includes(requestedTheme)
+      ? requestedTheme
+      : (themes.includes(d.tema) ? d.tema : "ejecutivo");
+
     document.body.classList.add(
       "card-page",
-      "tema-" + (
-        themes.includes(d.tema) ? d.tema : "ejecutivo"
-      )
+      "tema-" + activeTheme
     );
 
     // ==========================================

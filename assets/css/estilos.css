@@ -49,30 +49,30 @@ body {
 }
 
 .tema-corporativo {
-  --bg: #F3F6F9;
-  --card-bg: #FFFFFF;
-  --card-text: #142B4A;
-  --card-muted: #536579;
-  --accent: #1C6A54;
-  --card-line: rgba(20,43,74,.17);
+  --bg: #073B3B;
+  --card-bg: #0D5551;
+  --card-text: #FFFFFF;
+  --card-muted: #D6EFEB;
+  --accent: #71D3C8;
+  --card-line: rgba(255,255,255,.22);
 }
 
 .tema-creativo {
-  --bg: #142B4A;
-  --card-bg: #1B3556;
+  --bg: #241C36;
+  --card-bg: #35264A;
   --card-text: #FFFFFF;
-  --card-muted: #DCE8F0;
-  --accent: #8EC7B1;
-  --card-line: rgba(255,255,255,.20);
+  --card-muted: #E7DDEC;
+  --accent: #FF927F;
+  --card-line: rgba(255,255,255,.22);
 }
 
 .tema-comercial {
-  --bg: #101820;
-  --card-bg: #173B38;
+  --bg: #102D26;
+  --card-bg: #174536;
   --card-text: #FFFFFF;
-  --card-muted: #D5E6E0;
-  --accent: #8EC7B1;
-  --card-line: rgba(255,255,255,.20);
+  --card-muted: #DCEBE3;
+  --accent: #D7A85D;
+  --card-line: rgba(255,255,255,.22);
 }
 
 /* =====================================================

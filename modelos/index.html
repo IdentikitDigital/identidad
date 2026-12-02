@@ -1,130 +1,107 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Modelos | IdentikitDigital</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#172033;--muted:#64748b;--line:#e5eaf0}
-body{margin:0;background:#f5f7fa;color:var(--ink);font-family:Arial,sans-serif}
-.wrap{width:min(1080px,calc(100% - 32px));margin:auto}
-header{background:#fff;border-bottom:1px solid var(--line)}
-.top{padding:22px 0;font-weight:800;font-size:22px}
-.top span{color:#0f9b91}
-.hero{padding:42px 0 22px}
-.eyebrow{color:#0f8b83;font-weight:bold;font-size:12px;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.5px;margin:10px 0}
-.intro{color:#596579;line-height:1.6;max-width:680px}
-.layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;padding:18px 0 50px}
-.choices{display:grid;gap:12px}
-.choice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;align-items:center;gap:13px;text-align:left;cursor:pointer;width:100%}
-.choice[aria-pressed="true"]{border:2px solid #0f766e;padding:15px;box-shadow:0 8px 22px #17203312}
-.swatches{display:flex;width:56px;height:46px;border-radius:10px;overflow:hidden;flex-shrink:0}
-.swatches i{flex:1}
-.choice strong{display:block}
-.choice small{display:block;color:var(--muted);margin-top:4px;line-height:1.35}
-.preview{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;position:sticky;top:15px}
-.preview-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:14px;gap:10px}
-.preview-head span{color:var(--muted);font-size:11px}
-.stage{background:#e9eef4;border-radius:16px;padding:18px 8px;display:flex;justify-content:center}
-.phone{width:320px;max-width:100%;background:#172033;border:7px solid #172033;border-radius:32px;padding:8px;box-shadow:0 18px 35px #0002}
-.screen{border-radius:23px;overflow:hidden;min-height:550px}
-.screen.theme-ejecutivo{--primary:#10243c;--accent:#c8a65b;--avatar-text:#10243c;--surface:#fff;--text:#172033;--secondary:#a27e32;--muted-text:#657184;--button:#10243c;--border:#e6eaf0;--social-bg:#edf1f5;--social-text:#10243c}
-.screen.theme-corporativo{--primary:#087f7a;--accent:#a9e5dc;--avatar-text:#075b58;--surface:#f7fffd;--text:#123b3b;--secondary:#087f7a;--muted-text:#587574;--button:#087f7a;--border:#cfe9e4;--social-bg:#dff4ef;--social-text:#08716c}
-.screen.theme-creativo{--primary:#51347f;--accent:#ff806b;--avatar-text:#fff;--surface:#fffaf9;--text:#302244;--secondary:#68489a;--muted-text:#75677f;--button:#51347f;--border:#eadfea;--social-bg:#f4eaf5;--social-text:#51347f}
-.screen.theme-comercial{--primary:#245b45;--accent:#e7a34b;--avatar-text:#244b3b;--surface:#fffdf8;--text:#263b31;--secondary:#347253;--muted-text:#68776e;--button:#245b45;--border:#e8e8dc;--social-bg:#edf3e9;--social-text:#245b45}
-.screen{background:var(--surface);color:var(--text)}
-.cover{height:108px;background:var(--primary)}
-.avatar{width:98px;height:98px;border-radius:50%;margin:-49px auto 10px;background:var(--accent);border:5px solid var(--surface);display:grid;place-items:center;color:var(--avatar-text);font-size:25px;font-weight:bold;position:relative}
-.profile{text-align:center;padding:0 17px 20px}
-.profile h2{font-size:21px;margin:8px 0 4px;color:var(--text)}
-.role{font-size:11px;font-weight:bold;color:var(--secondary)}
-.bio{font-size:12px;line-height:1.5;color:var(--muted-text);margin:13px auto;max-width:250px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.action{display:block;padding:10px 5px;border-radius:9px;background:var(--button);color:#fff;text-decoration:none;font-size:11px;font-weight:bold}
-.action.alt{background:transparent;border:1px solid var(--border);color:var(--text)}
-.label{font-size:10px;font-weight:bold;letter-spacing:1.5px;text-align:left;color:var(--secondary);margin:18px 0 8px}
-.socials{display:flex;justify-content:center;gap:8px}
-.social{width:32px;height:32px;border-radius:9px;background:var(--social-bg);color:var(--social-text);display:grid;place-items:center;font-size:11px;font-weight:bold}
-.service{text-align:left;border:1px solid var(--border);padding:9px;border-radius:9px;margin-top:7px;font-size:11px}
-.service b{display:block;margin-bottom:3px;color:var(--text)}
-.service span{color:var(--muted-text)}
-.signature{font-size:9px;color:var(--muted-text);margin-top:17px;letter-spacing:1px}
-.below{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px}
-.below p{font-size:11px;color:var(--muted);line-height:1.4}
-.below button{border:0;background:#172033;color:#fff;border-radius:9px;padding:10px 12px;font-weight:bold;cursor:pointer}
-.note{font-size:12px;color:var(--muted);line-height:1.6}
-footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
-@media(max-width:780px){.layout{grid-template-columns:1fr}.preview{position:static}}
-@media(max-width:420px){.below{display:block}.below button{width:100%}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de modelos de tarjetas digitales de IdentikitDigital.">
+  <meta name="theme-color" content="#101820">
+  <title>Catálogo de modelos | IdentikitDigital</title>
+  <style>
+    :root{--ink:#172033;--muted:#64748b;--line:#e4e9ef;--teal:#0f8b83}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f4f6f8;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    .wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+    header{background:#fff;border-bottom:1px solid var(--line)}
+    .top{padding:20px 0;font-size:21px;font-weight:800;letter-spacing:-.5px}
+    .top span{color:#0f9b91}
+    .hero{padding:38px 0 22px}
+    .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:800}
+    h1{font-size:clamp(30px,4vw,43px);line-height:1.08;letter-spacing:-1.3px;margin:10px 0}
+    .intro{max-width:720px;color:#5d6878;line-height:1.65;margin:0}
+    .layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start;padding:18px 0 48px}
+    .choices{display:grid;gap:11px}
+    .choice{display:flex;align-items:center;gap:13px;width:100%;padding:15px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:15px;cursor:pointer;color:inherit;transition:.18s}
+    .choice:hover{transform:translateY(-1px);box-shadow:0 8px 20px #1720330d}
+    .choice[aria-pressed="true"]{border:2px solid var(--teal);padding:14px;box-shadow:0 8px 22px #17203312}
+    .swatches{display:flex;width:53px;height:43px;border-radius:9px;overflow:hidden;flex:none}
+    .swatches i{flex:1}
+    .choice strong{display:block;font-size:14px}
+    .choice small{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:4px}
+    .hint{font-size:11px;line-height:1.6;color:var(--muted);margin:5px 2px}
+    .preview{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;min-width:0}
+    .preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 3px 12px;font-size:13px}
+    .preview-head span{font-size:10px;color:#8993a2;letter-spacing:1px}
+    .frame-wrap{background:#e9edf2;border-radius:13px;padding:8px;overflow:hidden}
+    iframe{display:block;width:100%;height:900px;border:0;border-radius:10px;background:transparent}
+    .preview-foot{font-size:11px;line-height:1.5;color:var(--muted);margin:11px 3px 2px}
+    footer{border-top:1px solid var(--line);padding:19px 0;color:var(--muted);font-size:11px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.hint{grid-column:1/-1}iframe{height:850px}}
+    @media(max-width:520px){.wrap{width:calc(100% - 22px)}.choices{grid-template-columns:1fr}.hero{padding-top:29px}.preview{padding:9px}.preview-head{font-size:12px}iframe{height:850px}}
+  </style>
 </head>
 <body>
 <header><div class="wrap top">Identikit<span>Digital</span></div></header>
 <main class="wrap">
-<section class="hero">
-<div class="eyebrow">Catálogo de modelos</div>
-<h1>Elige el estilo que<br>representa tu identidad.</h1>
-<p class="intro">Explora cuatro modelos de tarjetas digitales. Selecciona cada alternativa para ver una demostración en pantalla, también adaptable a teléfonos.</p>
-</section>
-<section class="layout">
-<div class="choices" id="choices">
-<button class="choice" data-theme="ejecutivo" aria-pressed="true"><span class="swatches"><i style="background:#10243c"></i><i style="background:#c8a65b"></i><i style="background:#fff"></i></span><span><strong>01 · Ejecutivo</strong><small>Azul marino, blanco y dorado. Sobriedad para profesionales y directivos.</small></span></button>
-<button class="choice" data-theme="corporativo" aria-pressed="false"><span class="swatches"><i style="background:#087f7a"></i><i style="background:#a9e5dc"></i><i style="background:#fff"></i></span><span><strong>02 · Corporativo Turquesa</strong><small>Turquesa, blanco y azul petróleo. Frescura e identidad institucional.</small></span></button>
-<button class="choice" data-theme="creativo" aria-pressed="false"><span class="swatches"><i style="background:#51347f"></i><i style="background:#ff806b"></i><i style="background:#fff"></i></span><span><strong>03 · Creativo</strong><small>Violeta, coral y blanco. Personalidad para marcas innovadoras.</small></span></button>
-<button class="choice" data-theme="comercial" aria-pressed="false"><span class="swatches"><i style="background:#245b45"></i><i style="background:#e7a34b"></i><i style="background:#fff"></i></span><span><strong>04 · Comercial</strong><small>Verde y acentos cálidos. Orientado a servicios, negocios y ventas.</small></span></button>
-<p class="note">Los cuatro modelos comparten las mismas funciones. Cambia la identidad visual, no la información ni las herramientas de la tarjeta.</p>
-</div>
-<div class="preview">
-<div class="preview-head"><strong id="heading">Vista previa · Ejecutivo</strong><span>DEMO INTERACTIVA</span></div>
-<div class="stage"><div class="phone">
-<div class="screen theme-ejecutivo" id="screen">
-<div class="cover"></div>
-<div class="avatar">ACPS</div>
-<div class="profile">
-<h2>Ana Cecilia Pizarro Silva</h2>
-<div class="role">GERENTE GENERAL · CONSULTORA</div>
-<p class="bio">Consultora en gestión empresarial y desarrollo de negocios. Conectando ideas con oportunidades.</p>
-<div class="actions"><a class="action" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a><a class="action alt" href="mailto:hola@ejemplo.com">Correo</a></div>
-<div class="label">CONECTA CONMIGO</div>
-<div class="socials"><span class="social">in</span><span class="social">ig</span><span class="social">f</span><span class="social">X</span></div>
-<div class="label">SERVICIOS</div>
-<div class="service"><b>Consultoría empresarial</b><span>Estrategia, gestión y desarrollo de negocios.</span></div>
-<div class="service"><b>Asesoría de gestión</b><span>Soluciones para impulsar el crecimiento.</span></div>
-<div class="signature">IDENTIKITDIGITAL · IDENTIDAD · CONEXIÓN · CONFIANZA</div>
-</div></div></div></div>
-<div class="below"><p id="desc">Una presentación profesional, elegante y atemporal.</p><button id="copy" type="button">Copiar enlace del catálogo</button></div>
-</div>
-</section>
+  <section class="hero">
+    <div class="eyebrow">Catálogo de modelos</div>
+    <h1>Una identidad digital.<br>Una presentación memorable.</h1>
+    <p class="intro">Explora los cuatro modelos de IdentikitDigital. Esta vista utiliza la tarjeta de demostración real y conserva sus fotografías, datos, canales de contacto, isotipos, servicios y opción para guardar el contacto.</p>
+  </section>
+
+  <section class="layout">
+    <div class="choices" aria-label="Seleccionar diseño">
+      <button class="choice" data-theme="ejecutivo" aria-pressed="true">
+        <span class="swatches"><i style="background:#101820"></i><i style="background:#C49A5A"></i><i style="background:#fff"></i></span>
+        <span><strong>01 · Ejecutivo</strong><small>Azul noche, blanco y dorado. Elegancia profesional.</small></span>
+      </button>
+      <button class="choice" data-theme="corporativo" aria-pressed="false">
+        <span class="swatches"><i style="background:#073B3B"></i><i style="background:#71D3C8"></i><i style="background:#fff"></i></span>
+        <span><strong>02 · Corporativo Turquesa</strong><small>Turquesa profundo, blanco y acentos claros.</small></span>
+      </button>
+      <button class="choice" data-theme="creativo" aria-pressed="false">
+        <span class="swatches"><i style="background:#241C36"></i><i style="background:#FF927F"></i><i style="background:#fff"></i></span>
+        <span><strong>03 · Creativo</strong><small>Ciruela, coral y blanco. Personalidad contemporánea.</small></span>
+      </button>
+      <button class="choice" data-theme="comercial" aria-pressed="false">
+        <span class="swatches"><i style="background:#102D26"></i><i style="background:#D7A85D"></i><i style="background:#fff"></i></span>
+        <span><strong>04 · Comercial</strong><small>Verde profundo y dorado cálido. Cercanía y confianza.</small></span>
+      </button>
+      <p class="hint">Los diseños comparten el mismo motor y las mismas funcionalidades. Solo cambia la identidad visual.</p>
+    </div>
+
+    <div class="preview">
+      <div class="preview-head"><strong id="previewTitle">Vista real · Modelo Ejecutivo</strong><span>TARJETA FUNCIONAL</span></div>
+      <div class="frame-wrap">
+        <iframe id="cardPreview"
+          src="../clientes/cliente-001/?tema=ejecutivo"
+          title="Vista previa funcional de la tarjeta cliente-001"
+          loading="eager"></iframe>
+      </div>
+      <p class="preview-foot">La demostración se carga desde clientes/cliente-001 y utiliza assets/css/estilos.css y assets/js/tarjeta.js. Los datos visibles son los que actualmente contiene su archivo datos.json.</p>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap">© IdentikitDigital · Catálogo demostrativo. Los datos y enlaces son de ejemplo.</div></footer>
+<footer><div class="wrap">© IdentikitDigital · Catálogo de modelos</div></footer>
 <script>
-const descriptions={
-ejecutivo:["Ejecutivo","Una presentación profesional, elegante y atemporal."],
-corporativo:["Corporativo Turquesa","Una identidad turquesa contemporánea, cercana y profesional."],
-creativo:["Creativo","Una propuesta expresiva para destacar una marca personal."],
-comercial:["Comercial","Una tarjeta directa y cálida, pensada para facilitar el contacto."]
-};
-const screen=document.getElementById("screen");
-function choose(theme){
- if(!descriptions[theme]) return;
- screen.className="screen theme-"+theme;
- document.getElementById("heading").textContent="Vista previa · "+descriptions[theme][0];
- document.getElementById("desc").textContent=descriptions[theme][1];
- document.querySelectorAll(".choice").forEach(button=>{
-   button.setAttribute("aria-pressed",String(button.dataset.theme===theme));
- });
-}
-document.querySelectorAll(".choice").forEach(button=>{
- button.addEventListener("click",()=>choose(button.dataset.theme));
-});
-choose("ejecutivo");
-document.getElementById("copy").addEventListener("click",async()=>{
- const button=document.getElementById("copy");
- try{await navigator.clipboard.writeText(location.href);button.textContent="Enlace copiado";}
- catch(error){button.textContent="Copia la dirección del navegador";}
-});
+  const names = {
+    ejecutivo: "Ejecutivo",
+    corporativo: "Corporativo Turquesa",
+    creativo: "Creativo",
+    comercial: "Comercial"
+  };
+  const frame = document.getElementById("cardPreview");
+  const title = document.getElementById("previewTitle");
+
+  document.querySelectorAll(".choice").forEach(button => {
+    button.addEventListener("click", () => {
+      const theme = button.dataset.theme;
+      frame.src = "../clientes/cliente-001/?tema=" + encodeURIComponent(theme);
+      title.textContent = "Vista real · Modelo " + names[theme];
+      document.querySelectorAll(".choice").forEach(item => {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+    });
+  });
 </script>
 </body>
 </html>
