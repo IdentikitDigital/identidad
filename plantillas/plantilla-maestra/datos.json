@@ -21,43 +21,7 @@
     "correo": ""
   },
 
-  "redes": [
-    {
-      "nombre": "LinkedIn",
-      "icono": "in",
-      "url": ""
-    },
-    {
-      "nombre": "Instagram",
-      "icono": "ig",
-      "url": ""
-    },
-    {
-      "nombre": "Facebook",
-      "icono": "fb",
-      "url": ""
-    },
-    {
-      "nombre": "TikTok",
-      "icono": "tk",
-      "url": ""
-    },
-    {
-      "nombre": "X",
-      "icono": "x",
-      "url": ""
-    },
-    {
-      "nombre": "YouTube",
-      "icono": "yt",
-      "url": ""
-    },
-    {
-      "nombre": "Flickr",
-      "icono": "fl",
-      "url": ""
-    }
-  ],
+  "redes": [],
 
   "servicios": [],
 
