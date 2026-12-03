@@ -1,24 +1,25 @@
+
 {
-  "codigo": "CODIGO",
+  "codigo": "acps",
   "tipo": "profesional",
   "tema": "ejecutivo",
   "marca": "IdentikitDigital",
-  "nombre": "Nombre y apellidos",
-  "cargo": "Cargo o profesión",
-  "descripcion": "Descripción profesional breve, clara y autorizada por el cliente.",
-  "ubicacion": "Ciudad, país",
+  "nombre": "Ana Cecilia Pizarro Silva",
+  "cargo": "Comunicación Estratégica",
+  "descripcion": "Imagen Institucional | Sostenibilidad y Desarrollo Social.",
+  "ubicacion": "Lima, Perú",
   "foto": "foto.svg",
   "logo": "",
   "lema": "Identidad · Conexión · Confianza",
   "contacto": {
-    "whatsapp": "",
+    "whatsapp": "993499300",
     "telefono": "",
-    "correo": ""
+    "correo": "anacpizarro@gmail.com"
   },
   "redes": [],
   "servicios": [],
   "seo": {
-    "titulo": "Nombre y apellidos | Tarjeta digital",
-    "descripcion": "Presentación digital profesional."
+    "titulo": "Ana Cecilia Pizarro Silva | Tarjeta digital",
+    "descripcion": "Tarjeta digital profesional de Ana Cecilia Pizarro Silva."
   }
 }
