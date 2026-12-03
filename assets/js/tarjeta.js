@@ -112,7 +112,7 @@
     const redes = Array.isArray(d.redes) ? d.redes : [];
 
     const socials = redes
-      .filter(item => clean(item.nombre) && safeUrl(item.url))
+      .filter(item => item && clean(item.nombre) && safeUrl(item.url))
       .map(item => {
         const nombre = clean(item.nombre);
         const key = socialAliases[nombre.toLowerCase()];
@@ -209,28 +209,20 @@
       `
       : "";
 
-   // ==========================================
-// 8. ESPECIALIDADES EN UN SOLO RECUADRO
-// ==========================================
+    // ==========================================
+    // 8. DESCRIPCIÓN PROFESIONAL
+    // Recuadro debajo del cargo
+    // ==========================================
 
-const servicios = Array.isArray(d.servicios)
-  ? d.servicios
-  : [];
+    const descripcionTexto = clean(d.descripcion);
 
-const serviciosValidos = servicios
-  .filter(item => item && clean(item.nombre));
-
-const specialtiesText = serviciosValidos
-  .map(item => clean(item.nombre))
-  .join(" · ");
-
-const services = specialtiesText
-  ? `
-      <div class="item specialties-box">
-        <p>${esc(specialtiesText)}</p>
-      </div>
-    `
-  : "";
+    const descriptionBox = descripcionTexto
+      ? `
+        <div class="description-box">
+          <p>${esc(descripcionTexto)}</p>
+        </div>
+      `
+      : "";
 
     // ==========================================
     // 9. GUARDAR CONTACTO
@@ -307,13 +299,7 @@ const services = specialtiesText
           `
           : ""}
 
-        ${clean(d.descripcion)
-          ? `
-            <p class="profile-description">
-              ${esc(d.descripcion)}
-            </p>
-          `
-          : ""}
+        ${descriptionBox}
 
         ${clean(d.ubicacion)
           ? `
@@ -342,16 +328,6 @@ const services = specialtiesText
           : ""}
 
         ${saveContact}
-
-        ${services
-          ? `
-            <section class="services-section">
-              <div class="item-list">
-                ${services}
-              </div>
-            </section>
-          `
-          : ""}
 
         <footer class="card-footer">
 
