@@ -52,6 +52,8 @@
 
     flickr: '<circle cx="7" cy="12" r="4.5"/><circle cx="17" cy="12" r="4.5"/>',
 
+    globe: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20" fill="none" stroke="currentColor" stroke-width="2"/>',
+
     email: '<rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/>',
 
     phone: '<path d="M6.6 2.8 9.2 2a1.7 1.7 0 0 1 2 1l1.1 3a1.7 1.7 0 0 1-.5 1.9L10 9.5a14.2 14.2 0 0 0 4.5 4.5l1.6-1.8a1.7 1.7 0 0 1 1.9-.5l3 1.1a1.7 1.7 0 0 1 1 2l-.8 2.6a2.7 2.7 0 0 1-2.7 1.9A16.5 16.5 0 0 1 3 5.5a2.7 2.7 0 0 1 1.9-2.7z"/>'
@@ -135,7 +137,29 @@
       .join("");
 
     // ==========================================
-    // 5. WHATSAPP
+    // 5. PÁGINA WEB
+    // Solo aparece si existe una URL válida
+    // ==========================================
+
+    const websiteRaw = clean(d.sitio_web);
+    const websiteHref = safeUrl(websiteRaw);
+
+    const website = /^https?:\/\//i.test(websiteRaw) && websiteHref
+      ? `
+        <a class="channel-link"
+           href="${esc(websiteHref)}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <span class="channel-icon">${svg("globe")}</span>
+          <span class="channel-name">Web</span>
+
+        </a>
+      `
+      : "";
+
+    // ==========================================
+    // 6. WHATSAPP
     // ==========================================
 
     const whatsappDigits = phoneDigits(d.contacto?.whatsapp);
@@ -161,7 +185,7 @@
       : "";
 
     // ==========================================
-    // 6. TELÉFONO
+    // 7. TELÉFONO
     // ==========================================
 
     const phoneRaw = clean(d.contacto?.telefono);
@@ -192,7 +216,7 @@
       : "";
 
     // ==========================================
-    // 7. CORREO
+    // 8. CORREO
     // ==========================================
 
     const emailAddress = clean(d.contacto?.correo);
@@ -210,7 +234,7 @@
       : "";
 
     // ==========================================
-    // 8. DESCRIPCIÓN PROFESIONAL
+    // 9. DESCRIPCIÓN PROFESIONAL
     // Recuadro debajo del cargo
     // ==========================================
 
@@ -225,7 +249,7 @@
       : "";
 
     // ==========================================
-    // 9. GUARDAR CONTACTO
+    // 10. GUARDAR CONTACTO
     // ==========================================
 
     const saveContact = `
@@ -245,18 +269,19 @@
     `;
 
     // ==========================================
-    // 10. ORGANIZACIÓN DE CANALES
+    // 11. ORGANIZACIÓN DE CANALES
     // ==========================================
 
     const channels = [
       socials,
+      website,
       whatsapp,
       phoneLink,
       email
     ].filter(Boolean).join("");
 
     // ==========================================
-    // 11. LOGOTIPO Y FOTOGRAFÍA
+    // 12. LOGOTIPO Y FOTOGRAFÍA
     // ==========================================
 
     const logoUrl = clean(d.logo)
@@ -268,7 +293,7 @@
     ) || "foto.svg";
 
     // ==========================================
-    // 12. CONSTRUCCIÓN DE LA TARJETA
+    // 13. CONSTRUCCIÓN DE LA TARJETA
     // ==========================================
 
     root.innerHTML = `
