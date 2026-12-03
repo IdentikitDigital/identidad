@@ -12,14 +12,38 @@
   "logo": "",
   "lema": "Identidad · Conexión · Confianza",
   "contacto": {
-    "whatsapp": "993499300",
+    "whatsapp": "+51 993 499 300",
     "telefono": "",
-    "correo": "anacpizarro@gmail.com"
+    "correo": ""
   },
-  "redes": [],
-  "servicios": [],
+  "redes": [
+    {
+      "nombre": "LinkedIn",
+      "icono": "in",
+      "url": "https://www.linkedin.com/in/anacpizarro/"
+    },
+    {
+      "nombre": "Instagram",
+      "icono": "ig",
+      "url": "https://www.instagram.com/anacpiz/"
+    }
+  ],
+  "servicios": [
+    {
+      "nombre": "Comunicación Estratégica",
+      "descripcion": ""
+    },
+    {
+      "nombre": "Imagen Institucional",
+      "descripcion": ""
+    },
+    {
+      "nombre": "Sostenibilidad y Desarrollo Social",
+      "descripcion": ""
+    }
+  ],
   "seo": {
     "titulo": "Ana Cecilia Pizarro Silva | Tarjeta digital",
-    "descripcion": "Tarjeta digital profesional de Ana Cecilia Pizarro Silva."
+    "descripcion": "Comunicación Estratégica, Imagen Institucional, Sostenibilidad y Desarrollo Social."
   }
 }
