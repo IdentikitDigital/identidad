@@ -24,7 +24,6 @@
   const safeUrl = value => {
     try {
       const url = new URL(value, location.href);
-
       return ["http:", "https:", "mailto:", "tel:"]
         .includes(url.protocol) ? url.href : "";
     } catch {
@@ -61,7 +60,6 @@
   const svg = name =>
     `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name] || ""}</svg>`;
 
-  // Reconoce nombres y variantes de las redes sociales.
   const socialAliases = {
     "linkedin": "linkedin",
     "instagram": "instagram",
@@ -95,10 +93,8 @@
       "comercial"
     ];
 
-    // El catálogo puede solicitar un tema mediante ?tema=ejecutivo,
-    // ?tema=corporativo, ?tema=creativo o ?tema=comercial.
-    // En las tarjetas normales se conserva el tema definido en datos.json.
-    const requestedTheme = new URLSearchParams(location.search).get("tema");
+    const requestedTheme =
+      new URLSearchParams(location.search).get("tema");
 
     const activeTheme = themes.includes(requestedTheme)
       ? requestedTheme
@@ -130,13 +126,8 @@
              target="_blank"
              rel="noopener noreferrer">
 
-            <span class="channel-icon">
-              ${icon}
-            </span>
-
-            <span class="channel-name">
-              ${esc(nombre)}
-            </span>
+            <span class="channel-icon">${icon}</span>
+            <span class="channel-name">${esc(nombre)}</span>
 
           </a>
         `;
@@ -147,12 +138,8 @@
     // 5. WHATSAPP
     // ==========================================
 
-    const whatsappDigits = phoneDigits(
-      d.contacto?.whatsapp
-    );
+    const whatsappDigits = phoneDigits(d.contacto?.whatsapp);
 
-    // Si el número ya contiene el código 51,
-    // no se vuelve a agregar.
     const whatsappNumber = whatsappDigits
       ? (whatsappDigits.startsWith("51")
           ? whatsappDigits
@@ -166,20 +153,15 @@
            target="_blank"
            rel="noopener noreferrer">
 
-          <span class="channel-icon">
-            ${svg("whatsapp")}
-          </span>
-
-          <span class="channel-name">
-            WhatsApp
-          </span>
+          <span class="channel-icon">${svg("whatsapp")}</span>
+          <span class="channel-name">WhatsApp</span>
 
         </a>
       `
       : "";
 
     // ==========================================
-    // 6. TELÉFONO FIJO O MÓVIL
+    // 6. TELÉFONO
     // ==========================================
 
     const phoneRaw = clean(d.contacto?.telefono);
@@ -191,11 +173,8 @@
       if (phoneNumber.startsWith("51")) {
         internationalPhone = phoneNumber;
       } else if (phoneNumber.startsWith("0")) {
-        // Elimina el cero inicial de la marcación nacional.
         internationalPhone = "51" + phoneNumber.substring(1);
       } else {
-        // Se asume que el número ya está ingresado
-        // con código de ciudad/región cuando corresponda.
         internationalPhone = "51" + phoneNumber;
       }
     }
@@ -205,20 +184,15 @@
         <a class="channel-link"
            href="tel:+${esc(internationalPhone)}">
 
-          <span class="channel-icon">
-            ${svg("phone")}
-          </span>
-
-          <span class="channel-name">
-            Llamar
-          </span>
+          <span class="channel-icon">${svg("phone")}</span>
+          <span class="channel-name">Llamar</span>
 
         </a>
       `
       : "";
 
     // ==========================================
-    // 7. CORREO ELECTRÓNICO
+    // 7. CORREO
     // ==========================================
 
     const emailAddress = clean(d.contacto?.correo);
@@ -228,20 +202,15 @@
         <a class="channel-link"
            href="mailto:${esc(emailAddress)}">
 
-          <span class="channel-icon">
-            ${svg("email")}
-          </span>
-
-          <span class="channel-name">
-            Correo
-          </span>
+          <span class="channel-icon">${svg("email")}</span>
+          <span class="channel-name">Correo</span>
 
         </a>
       `
       : "";
 
     // ==========================================
-    // 8. SERVICIOS Y ESPECIALIDADES
+    // 8. ESPECIALIDADES EN UN SOLO RECUADRO
     // ==========================================
 
     const servicios = Array.isArray(d.servicios)
@@ -249,53 +218,50 @@
       : [];
 
     const serviciosValidos = servicios.filter(item =>
-      clean(item.nombre) || clean(item.descripcion)
+      clean(item.nombre)
     );
 
-    const services = serviciosValidos
-      .map(item => `
-        <div class="item">
+    const specialtiesText = serviciosValidos
+      .map(item => clean(item.nombre))
+      .join(" · ");
 
-          ${clean(item.nombre)
-            ? `<strong>${esc(item.nombre)}</strong>`
-            : ""}
-
-          ${clean(item.descripcion)
-            ? `<p>${esc(item.descripcion)}</p>`
-            : ""}
-
+    const services = specialtiesText
+      ? `
+        <div class="item specialties-box">
+          <p style="
+            font-size:0.78rem;
+            line-height:1.5;
+            text-align:center;
+            margin:0;
+          ">
+            ${esc(specialtiesText)}
+          </p>
         </div>
-      `)
-      .join("");
+      `
+      : "";
 
     // ==========================================
-    // 9. BOTÓN GUARDAR CONTACTO
+    // 9. GUARDAR CONTACTO
     // ==========================================
 
     const saveContact = `
       <section class="contact-save-section">
 
-        <h2 class="section-title">
-          Contacto
-        </h2>
+        <h2 class="section-title">Contacto</h2>
 
         <div class="action-list">
-
           <a class="action-button"
              href="contacto.vcf"
              download>
-
             Guardar contacto
-
           </a>
-
         </div>
 
       </section>
     `;
 
     // ==========================================
-    // 10. ORGANIZACIÓN DE LOS CANALES
+    // 10. ORGANIZACIÓN DE CANALES
     // ==========================================
 
     const channels = [
@@ -388,15 +354,9 @@
         ${services
           ? `
             <section class="services-section">
-
-              <h2 class="section-title">
-                Servicios y especialidades
-              </h2>
-
               <div class="item-list">
                 ${services}
               </div>
-
             </section>
           `
           : ""}
