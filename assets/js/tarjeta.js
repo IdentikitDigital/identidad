@@ -209,36 +209,28 @@
       `
       : "";
 
-    // ==========================================
-    // 8. ESPECIALIDADES EN UN SOLO RECUADRO
-    // ==========================================
+   // ==========================================
+// 8. ESPECIALIDADES EN UN SOLO RECUADRO
+// ==========================================
 
-    const servicios = Array.isArray(d.servicios)
-      ? d.servicios
-      : [];
+const servicios = Array.isArray(d.servicios)
+  ? d.servicios
+  : [];
 
-    const serviciosValidos = servicios.filter(item =>
-      clean(item.nombre)
-    );
+const serviciosValidos = servicios
+  .filter(item => item && clean(item.nombre));
 
-    const specialtiesText = serviciosValidos
-      .map(item => clean(item.nombre))
-      .join(" · ");
+const specialtiesText = serviciosValidos
+  .map(item => clean(item.nombre))
+  .join(" · ");
 
-    const services = specialtiesText
-      ? `
-        <div class="item specialties-box">
-          <p style="
-            font-size:0.78rem;
-            line-height:1.5;
-            text-align:center;
-            margin:0;
-          ">
-            ${esc(specialtiesText)}
-          </p>
-        </div>
-      `
-      : "";
+const services = specialtiesText
+  ? `
+      <div class="item specialties-box">
+        <p>${esc(specialtiesText)}</p>
+      </div>
+    `
+  : "";
 
     // ==========================================
     // 9. GUARDAR CONTACTO
