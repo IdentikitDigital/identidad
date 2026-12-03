@@ -129,7 +129,7 @@ body {
 }
 
 /* =====================================================
-   IDENTIDAD Y DESCRIPCIÓN
+   IDENTIDAD Y CARGO
    ===================================================== */
 
 .profile-name {
@@ -149,13 +149,35 @@ body {
   font-weight: 700;
 }
 
-.profile-description {
+/* =====================================================
+   DESCRIPCIÓN PROFESIONAL
+   Recuadro debajo del cargo
+   ===================================================== */
+
+.description-box {
+  width: 100%;
   max-width: 620px;
-  margin: 0 auto 18px;
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--card-muted);
+  margin: 14px auto 18px;
+  padding: 16px 22px;
+  border: 1px solid var(--card-line);
+  border-radius: 16px;
+  background: rgba(255,255,255,.025);
+  text-align: center;
 }
+
+.description-box p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 400;
+  color: var(--card-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   UBICACIÓN Y LÍNEA DECORATIVA
+   ===================================================== */
 
 .profile-location {
   margin: 18px 0 0;
@@ -297,45 +319,6 @@ body {
   transform: translateY(-2px);
 }
 
-
-/* =====================================================
-   ESPECIALIDADES
-   Recuadro inferior único y dinámico
-   ===================================================== */
-
-.services-section {
-  width: 100%;
-  max-width: 620px;
-  margin: 32px auto 0;
-}
-
-.item-list {
-  display: block;
-  width: 100%;
-  text-align: center;
-}
-
-.specialties-box {
-  display: block;
-  width: 100%;
-  padding: 13px 20px;
-  border: 1px solid var(--card-line);
-  border-radius: 16px;
-  background: rgba(255,255,255,.025);
-  text-align: center;
-}
-
-.specialties-box p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.6;
-  font-weight: 500;
-  color: var(--card-muted);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-
 /* =====================================================
    PIE DE TARJETA
    ===================================================== */
@@ -387,8 +370,12 @@ body {
     margin-bottom: 22px;
   }
 
-  .profile-description {
-    font-size: 15px;
+  .description-box {
+    padding: 14px 16px;
+  }
+
+  .description-box p {
+    font-size: 13px;
   }
 
   .channels-grid {
