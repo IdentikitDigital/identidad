@@ -24,6 +24,7 @@
   const safeUrl = value => {
     try {
       const url = new URL(value, location.href);
+
       return ["http:", "https:", "mailto:", "tel:"]
         .includes(url.protocol) ? url.href : "";
     } catch {
@@ -52,11 +53,11 @@
 
     flickr: '<circle cx="7" cy="12" r="4.5"/><circle cx="17" cy="12" r="4.5"/>',
 
-    globe: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20" fill="none" stroke="currentColor" stroke-width="2"/>',
-
     email: '<rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/>',
 
-    phone: '<path d="M6.6 2.8 9.2 2a1.7 1.7 0 0 1 2 1l1.1 3a1.7 1.7 0 0 1-.5 1.9L10 9.5a14.2 14.2 0 0 0 4.5 4.5l1.6-1.8a1.7 1.7 0 0 1 1.9-.5l3 1.1a1.7 1.7 0 0 1 1 2l-.8 2.6a2.7 2.7 0 0 1-2.7 1.9A16.5 16.5 0 0 1 3 5.5a2.7 2.7 0 0 1 1.9-2.7z"/>'
+    phone: '<path d="M6.6 2.8 9.2 2a1.7 1.7 0 0 1 2 1l1.1 3a1.7 1.7 0 0 1-.5 1.9L10 9.5a14.2 14.2 0 0 0 4.5 4.5l1.6-1.8a1.7 1.7 0 0 1 1.9-.5l3 1.1a1.7 1.7 0 0 1 1 2l-.8 2.6a2.7 2.7 0 0 1-2.7 1.9A16.5 16.5 0 0 1 3 5.5a2.7 2.7 0 0 1 1.9-2.7z"/>',
+
+    globe: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4.5" ry="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20" fill="none" stroke="currentColor" stroke-width="2"/>'
   };
 
   const svg = name =>
@@ -95,8 +96,7 @@
       "comercial"
     ];
 
-    const requestedTheme =
-      new URLSearchParams(location.search).get("tema");
+    const requestedTheme = new URLSearchParams(location.search).get("tema");
 
     const activeTheme = themes.includes(requestedTheme)
       ? requestedTheme
@@ -114,7 +114,7 @@
     const redes = Array.isArray(d.redes) ? d.redes : [];
 
     const socials = redes
-      .filter(item => item && clean(item.nombre) && safeUrl(item.url))
+      .filter(item => clean(item.nombre) && safeUrl(item.url))
       .map(item => {
         const nombre = clean(item.nombre);
         const key = socialAliases[nombre.toLowerCase()];
@@ -137,8 +137,7 @@
       .join("");
 
     // ==========================================
-    // 5. PÁGINA WEB
-    // Solo aparece si existe una URL válida
+    // 5. SITIO WEB
     // ==========================================
 
     const websiteRaw = clean(d.sitio_web);
@@ -216,7 +215,7 @@
       : "";
 
     // ==========================================
-    // 8. CORREO
+    // 8. CORREO ELECTRÓNICO
     // ==========================================
 
     const emailAddress = clean(d.contacto?.correo);
@@ -235,7 +234,6 @@
 
     // ==========================================
     // 9. DESCRIPCIÓN PROFESIONAL
-    // Recuadro debajo del cargo
     // ==========================================
 
     const descripcionTexto = clean(d.descripcion);
@@ -249,27 +247,33 @@
       : "";
 
     // ==========================================
-    // 10. GUARDAR CONTACTO
+    // 10. BOTÓN GUARDAR CONTACTO
     // ==========================================
 
     const saveContact = `
       <section class="contact-save-section">
 
-        <h2 class="section-title">Contacto</h2>
+        <h2 class="section-title">
+          Contacto
+        </h2>
 
         <div class="action-list">
+
           <a class="action-button"
-             href="contacto.vcf"
-             download>
+             href="#"
+             data-save-contact>
+
             Guardar contacto
+
           </a>
+
         </div>
 
       </section>
     `;
 
     // ==========================================
-    // 11. ORGANIZACIÓN DE CANALES
+    // 11. ORGANIZACIÓN DE LOS CANALES
     // ==========================================
 
     const channels = [
@@ -288,9 +292,7 @@
       ? safeUrl(d.logo)
       : "";
 
-    const photoUrl = safeUrl(
-      d.foto || "foto.svg"
-    ) || "foto.svg";
+    const photoUrl = safeUrl(d.foto || "foto.svg") || "foto.svg";
 
     // ==========================================
     // 13. CONSTRUCCIÓN DE LA TARJETA
@@ -372,6 +374,115 @@
       </main>
 
     `;
+
+    // ==========================================
+    // 14. GENERAR CONTACTO PERSONALIZADO
+    // ==========================================
+
+    const saveContactButton = root.querySelector(
+      "[data-save-contact]"
+    );
+
+    if (saveContactButton) {
+      saveContactButton.addEventListener("click", event => {
+        event.preventDefault();
+
+        const vcardEscape = value =>
+          clean(value)
+            .replace(/\\/g, "\\\\")
+            .replace(/\r?\n/g, "\\n")
+            .replace(/,/g, "\\,")
+            .replace(/;/g, "\\;");
+
+        const fullName = clean(d.nombre);
+        const nameParts = fullName.split(/\s+/).filter(Boolean);
+
+        const givenName = nameParts.length > 2
+          ? nameParts.slice(0, -2).join(" ")
+          : (nameParts[0] || "");
+
+        const familyName = nameParts.length > 2
+          ? nameParts.slice(-2).join(" ")
+          : nameParts.slice(1).join(" ");
+
+        const contactPhone = phoneDigits(
+          d.contacto?.telefono || d.contacto?.whatsapp
+        );
+
+        const contactEmail = clean(d.contacto?.correo);
+        const contactTitle = clean(d.cargo);
+        const contactWebsite = clean(d.sitio_web);
+        const organization = clean(d.marca);
+
+        const vcardLines = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          `N:${vcardEscape(familyName)};${vcardEscape(givenName)};;;`,
+          `FN:${vcardEscape(fullName)}`
+        ];
+
+        if (contactTitle) {
+          vcardLines.push(`TITLE:${vcardEscape(contactTitle)}`);
+        }
+
+        if (organization) {
+          vcardLines.push(`ORG:${vcardEscape(organization)}`);
+        }
+
+        if (contactPhone) {
+          const internationalContactPhone =
+            contactPhone.startsWith("51")
+              ? contactPhone
+              : "51" + contactPhone;
+
+          vcardLines.push(
+            `TEL;TYPE=CELL:+${internationalContactPhone}`
+          );
+        }
+
+        if (contactEmail) {
+          vcardLines.push(
+            `EMAIL;TYPE=INTERNET:${vcardEscape(contactEmail)}`
+          );
+        }
+
+        if (/^https?:\/\//i.test(contactWebsite)) {
+          vcardLines.push(
+            `URL:${vcardEscape(contactWebsite)}`
+          );
+        }
+
+        vcardLines.push("END:VCARD");
+
+        const vcardContent =
+          vcardLines.join("\r\n") + "\r\n";
+
+        const blob = new Blob(
+          [vcardContent],
+          { type: "text/vcard;charset=utf-8" }
+        );
+
+        const fileUrl = URL.createObjectURL(blob);
+
+        // Abrir la ficha VCF para facilitar su importación
+        // a Contactos en dispositivos móviles.
+        const openLink = document.createElement("a");
+
+        openLink.href = fileUrl;
+        openLink.target = "_blank";
+        openLink.rel = "noopener";
+        openLink.style.display = "none";
+
+        document.body.appendChild(openLink);
+        openLink.click();
+        openLink.remove();
+
+        // Liberar el recurso temporal después de abrirlo.
+        setTimeout(() => {
+          URL.revokeObjectURL(fileUrl);
+        }, 60000);
+      });
+    }
 
   } catch (error) {
 
