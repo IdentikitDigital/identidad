@@ -1,24 +1,68 @@
+
 {
   "codigo": "CODIGO",
   "tipo": "profesional",
   "tema": "ejecutivo",
   "marca": "IdentikitDigital",
-  "nombre": "Nombre y apellidos",
-  "cargo": "Cargo o profesión",
-  "descripcion": "Descripción profesional breve, clara y autorizada por el cliente.",
-  "ubicacion": "Ciudad, país",
+
+  "nombre": "",
+  "cargo": "",
+  "descripcion": "",
+  "ubicacion": "",
+
   "foto": "foto.svg",
   "logo": "",
+
   "lema": "Identidad · Conexión · Confianza",
+
   "contacto": {
     "whatsapp": "",
     "telefono": "",
     "correo": ""
   },
-  "redes": [],
+
+  "redes": [
+    {
+      "nombre": "LinkedIn",
+      "icono": "in",
+      "url": ""
+    },
+    {
+      "nombre": "Instagram",
+      "icono": "ig",
+      "url": ""
+    },
+    {
+      "nombre": "Facebook",
+      "icono": "fb",
+      "url": ""
+    },
+    {
+      "nombre": "TikTok",
+      "icono": "tk",
+      "url": ""
+    },
+    {
+      "nombre": "X",
+      "icono": "x",
+      "url": ""
+    },
+    {
+      "nombre": "YouTube",
+      "icono": "yt",
+      "url": ""
+    },
+    {
+      "nombre": "Flickr",
+      "icono": "fl",
+      "url": ""
+    }
+  ],
+
   "servicios": [],
+
   "seo": {
-    "titulo": "Nombre y apellidos | Tarjeta digital",
-    "descripcion": "Presentación digital profesional."
+    "titulo": "",
+    "descripcion": ""
   }
 }
