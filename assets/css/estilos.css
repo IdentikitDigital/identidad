@@ -297,41 +297,44 @@ body {
   transform: translateY(-2px);
 }
 
+
 /* =====================================================
-   SERVICIOS O ESPECIALIDADES
+   ESPECIALIDADES
+   Recuadro inferior único y dinámico
    ===================================================== */
 
 .services-section {
+  width: 100%;
+  max-width: 620px;
   margin: 32px auto 0;
 }
 
 .item-list {
-  display: grid;
-  gap: 12px;
-  text-align: left;
+  display: block;
+  width: 100%;
+  text-align: center;
 }
 
-.item {
-  padding: 17px;
+.specialties-box {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
   border: 1px solid var(--card-line);
   border-radius: 16px;
   background: rgba(255,255,255,.025);
+  text-align: center;
 }
 
-.item strong {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 16px;
-  line-height: 1.4;
-  color: var(--card-text);
-}
-
-.item p {
+.specialties-box p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 500;
   color: var(--card-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
+
 
 /* =====================================================
    PIE DE TARJETA
